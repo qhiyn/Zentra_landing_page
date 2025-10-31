@@ -1,46 +1,73 @@
-# Astro Starter Kit: Basics
+# Zentra Landing Page
 
-```sh
-yarn create astro@latest -- --template basics
+Ini adalah kode sumber untuk _landing page_ proyek Zentra, sebuah platform manajemen keuangan. Proyek ini dibuat menggunakan **Astro.js** dan **Tailwind CSS** untuk performa yang ringan dan cepat.
+
+## Teknologi yang Digunakan
+
+- **Astro.js**: Framework frontend _static-first_ untuk kecepatan.
+- **Tailwind CSS**: Utility-first CSS framework untuk styling.
+- **Embla Carousel**: Plugin untuk _slider_ testimoni yang interaktif.
+- **Yarn**: Sebagai _package manager_.
+
+---
+
+## Memulai Proyek
+
+Berikut adalah langkah-langkah untuk menjalankan proyek ini di komputer lokal Anda.
+
+### 1. Clone Repositori
+
+Pertama, clone repositori ini ke mesin lokal Anda menggunakan Git.
+
+```bash
+git clone [https://github.com/qhiyn/Zentra_landing_page](https://github.com/qhiyn/Zentra_landing_page)
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+````
 
-## 🚀 Project Structure
+### 2\. Masuk ke Direktori Proyek
 
-Inside of your Astro project, you'll see the following folders and files:
+Setelah proses clone selesai, masuk ke dalam folder proyek.
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+```bash
+cd Zentra_landing_page
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+### 3\. Install Dependensi
 
-## 🧞 Commands
+Proyek ini menggunakan **Yarn** sebagai _package manager_. Jalankan perintah berikut untuk menginstal semua dependensi yang diperlukan (seperti Astro, Tailwind, Embla, dll.) yang tercantum dalam `package.json`.
 
-All commands are run from the root of the project, from a terminal:
+```bash
+yarn install
+```
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `yarn install`             | Installs dependencies                            |
-| `yarn dev`             | Starts local dev server at `localhost:4321`      |
-| `yarn build`           | Build your production site to `./dist/`          |
-| `yarn preview`         | Preview your build locally, before deploying     |
-| `yarn astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `yarn astro -- --help` | Get help using the Astro CLI                     |
+**Penting:** Jika Anda memiliki file `package-lock.json`, harap hapus file tersebut dan pastikan Anda hanya menggunakan `yarn.lock` untuk konsistensi dependensi.
 
-## 👀 Want to learn more?
+### 4\. Jalankan Server Development
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Setelah semua dependensi terinstal, Anda siap menjalankan server _development_ lokal.
+
+```bash
+yarn run dev
+```
+
+### 5\. Buka di Browser
+
+Astro akan menjalankan server di `http://localhost:4321` secara default. Buka URL tersebut di browser Anda untuk melihat _landing page_-nya.
+
+Server ini memiliki fitur _hot-reloading_, jadi setiap perubahan yang Anda simpan di editor kode akan langsung terlihat di browser.
+
+---
+
+## Available Scripts
+
+- `yarn run dev`: Menjalankan server development lokal.
+- `yarn run build`: Membuat _build_ statis yang siap untuk di-deploy ke dalam folder `dist/`.
+- `yarn run preview`: Menjalankan server lokal untuk melihat hasil _build_ produksi Anda.
+
+<!-- end list -->
+
+```
+
+```
+````
