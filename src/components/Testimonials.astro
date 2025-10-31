@@ -1,0 +1,121 @@
+---
+// src/components/Testimonials.astro
+
+// Data dummy yang sudah kita perbanyak
+const testimonials = [
+  {
+    name: "Budi Hartono",
+    title: "Mahasiswa Informatika",
+    avatar:
+      "https://ui-avatars.com/api/?name=Budi+Hartono&background=4F46E5&color=FFF",
+    quote:
+      "Aplikasi ini mengubah cara saya melihat uang. Semuanya jadi rapi dan saya bisa tahu ke mana perginya uang saya. Luar biasa!",
+  },
+  {
+    name: "Siti Aisyah",
+    title: "Desainer Grafis",
+    avatar:
+      "https://ui-avatars.com/api/?name=Siti+Aisyah&background=10B981&color=FFF",
+    quote:
+      "Sebagai freelancer, melacak pemasukan dari banyak sumber itu pusing. Zentra menyelesaikan masalah itu. Fitur kategorisasinya terbaik.",
+  },
+  {
+    name: "David Lee",
+    title: "Software Engineer",
+    avatar:
+      "https://ui-avatars.com/api/?name=David+Lee&background=F59E0B&color=FFF",
+    quote:
+      "Saya sudah mencoba 5 aplikasi budget lain, tapi Zentra adalah yang paling intuitif. UI/UX-nya bersih dan sangat cepat.",
+  },
+  {
+    name: "Rina Wijaya",
+    title: "Pemilik UKM",
+    avatar:
+      "https://ui-avatars.com/api/?name=Rina+Wijaya&background=EF4444&color=FFF",
+    quote:
+      "Memisahkan keuangan pribadi dan bisnis jadi mudah. Fitur 'laporan kustom' sangat membantu saya saat musim pajak.",
+  },
+  {
+    name: "Eko Prasetyo",
+    title: "Trader Saham",
+    avatar:
+      "https://ui-avatars.com/api/?name=Eko+Prasetyo&background=0EA5E9&color=FFF",
+    quote:
+      "Analisis investasinya, meskipun sederhana, memberi saya gambaran yang jelas tentang alokasi aset saya. Sangat berguna!",
+  },
+  {
+    name: "Maria Susanti",
+    title: "Manajer Proyek",
+    avatar:
+      "https://ui-avatars.com/api/?name=Maria+Susanti&background=8B5CF6&color=FFF",
+    quote:
+      "Saya suka bagaimana saya bisa mengatur 'goals' keuangan. Melihat progress bar tabungan saya bertambah sangat memotivasi.",
+  },
+];
+---
+
+<section id="feedback" class="py-24 bg-slate-900">
+  <div class="container mx-auto max-w-6xl px-6">
+    <h2 class="mb-16 text-center text-4xl font-bold text-white">
+      Dipercaya oleh Ribuan Pengguna
+    </h2>
+
+    <div class="embla w-full overflow-hidden">
+      <div class="embla__container flex -ml-6">
+        {
+          testimonials.map((testi) => (
+            <div class="embla__slide shrink-0 grow-0 basis-full md:basis-1/2 pl-6">
+              <blockquote class="rounded-lg bg-gray-800 p-8 shadow-lg h-full flex flex-col justify-between">
+                <div>
+                  <div class="text-3xl text-indigo-400">⭐⭐⭐⭐⭐</div>
+                  <p class="mt-4 text-lg italic text-gray-300">
+                    "{testi.quote}"
+                  </p>
+                </div>
+                <footer class="mt-6 flex items-center">
+                  <img
+                    class="h-12 w-12 rounded-full object-cover"
+                    src={testi.avatar}
+                    alt={`Avatar ${testi.name}`}
+                  />
+                  <div class="ml-4">
+                    <div class="font-semibold text-white">{testi.name}</div>
+                    <div class="text-sm text-gray-400">{testi.title}</div>
+                  </div>
+                </footer>
+              </blockquote>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import EmblaCarousel from "embla-carousel";
+  // 1. Impor plugin Autoplay
+  import Autoplay from "embla-carousel-autoplay";
+
+  // 2. Perbaikan TypeScript: gunakan <HTMLElement>
+  const emblaNode = document.querySelector<HTMLElement>(".embla");
+
+  if (emblaNode) {
+    // 3. Opsi dasar (loop)
+    const options = { loop: true };
+
+    // 4. Opsi untuk Autoplay
+    const autoplayOptions = {
+      delay: 4000, // 4 detik
+      stopOnInteraction: false,
+      stopOnMouseEnter: true,
+    };
+
+    // 5. Inisialisasi Embla dengan plugin Autoplay
+    const emblaApi = EmblaCarousel(
+      emblaNode,
+      options,
+      [Autoplay(autoplayOptions)] // Masukkan plugin sebagai array
+    );
+  }
+</script>

@@ -1,0 +1,64 @@
+<header
+  id="main-header"
+  class="sticky top-0 z-50 w-full transition-transform duration-300 bg-slate-900/70 backdrop-blur-md"
+>
+  <div
+    class="container mx-auto max-w-6xl px-6 py-6 flex justify-between items-center"
+  >
+    <h1 class="text-3xl font-bold text-white">Zentra</h1>
+    <nav class="hidden md:flex items-center space-x-8">
+      <a
+        href="#pricing"
+        class="text-gray-300 hover:text-white transition-colors">Harga</a
+      >
+      <a
+        href="#feedback"
+        class="text-gray-300 hover:text-white transition-colors">Testimoni</a
+      >
+      <a href="#faq" class="text-gray-300 hover:text-white transition-colors"
+        >FAQ</a
+      >
+      <a
+        href="https://compro.anantafatur.dev/sessions/new"
+        class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-6 py-2 rounded-lg transition-colors shadow-md"
+      >
+        Login
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  // Ambil header
+  const header = document.getElementById("main-header");
+
+  // === INI SOLUSINYA ===
+  // Jika header tidak ditemukan, hentikan script ini
+  // agar tidak terjadi error.
+  if (!header) {
+    console.error("Header element with ID 'main-header' not found.");
+  } else {
+    // --- Semua logika lama kita pindahkan ke dalam 'else' ---
+
+    // Simpan posisi scroll terakhir
+    let lastScrollY = window.scrollY;
+
+    // Tambahkan event listener saat user scroll
+    window.addEventListener("scroll", () => {
+      const currentScrollY = window.scrollY;
+
+      if (currentScrollY > lastScrollY && currentScrollY > 100) {
+        // Scroll ke BAWAH & sudah melewati 100px
+        // Sembunyikan navbar (geser ke atas)
+        header.classList.add("-translate-y-full");
+      } else {
+        // Scroll ke ATAS atau di paling atas
+        // Munculkan navbar
+        header.classList.remove("-translate-y-full");
+      }
+
+      // Perbarui posisi scroll terakhir
+      lastScrollY = currentScrollY;
+    });
+  }
+</script>

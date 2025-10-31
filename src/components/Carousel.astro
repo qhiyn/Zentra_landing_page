@@ -1,0 +1,39 @@
+<!-- ---
+// src/components/Carousel.astro
+// Komponen ini akan menangani logika slider
+
+// Impor 'EmblaCarousel' dari package yang baru kita install
+import { EmblaCarousel } from "embla-carousel";
+
+// Biarkan Astro tahu bahwa ini perlu JavaScript di klien
+export const partial = true;
+---
+
+<EmblaCarousel client:load>
+  <div class="embla__container">
+    <slot />
+  </div>
+</EmblaCarousel>
+
+<style is:global>
+  .embla {
+    overflow: hidden;
+  }
+  .embla__container {
+    display: flex;
+    /* Memberi jarak antar slide */
+    gap: 1.5rem; /* ini = 'gap-6' di Tailwind */
+  }
+  .embla__slide {
+    /* Atur lebar slide:
+      - 90% di HP
+      - 50% di Tablet/Desktop (dikurangi gap)
+    */
+    flex: 0 0 90%;
+    min-width: 0;
+
+    @media (min-width: 768px) {
+      flex: 0 0 calc(50% - 0.75rem); /* 50% - (setengah gap) */
+    }
+  }
+</style> -->
